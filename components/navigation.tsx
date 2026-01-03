@@ -9,6 +9,7 @@ export function Navigation() {
 
   const links = [
     { href: "/", label: "Home" },
+    { href: "/blog", label: "Blog" },
     { href: "/about", label: "About" },
     { href: "/projects", label: "Projects" },
     { href: "/uses", label: "Uses" },

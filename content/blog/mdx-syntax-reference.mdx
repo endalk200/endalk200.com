@@ -1,0 +1,709 @@
+---
+title: "MDX Syntax Reference: A Complete Guide"
+description: "A comprehensive reference for all MDX syntax and features available in this blog. Use this as a cheat sheet when writing new articles."
+date: "2024-01-01"
+tags: ["MDX", "Reference", "Documentation"]
+author: "Endalkachew Biruk"
+---
+
+This is my personal reference guide for all MDX features available in this blog. It serves as a cheat sheet for writing future articles and showcases every syntax option.
+
+---
+
+## Table of Contents
+
+1. [Frontmatter](#frontmatter)
+2. [Headings](#headings)
+3. [Text Formatting](#text-formatting)
+4. [Code Blocks](#code-blocks)
+5. [Mermaid Diagrams](#mermaid-diagrams)
+6. [Tables](#tables)
+7. [Lists](#lists)
+8. [Blockquotes](#blockquotes)
+9. [Images](#images)
+10. [Links](#links)
+11. [Horizontal Rules](#horizontal-rules)
+
+---
+
+## Frontmatter
+
+Every MDX file starts with frontmatter in YAML format:
+
+```yaml
+---
+title: "Your Article Title"
+description: "A brief description for SEO and previews"
+date: "2024-01-01"
+tags: ["Tag1", "Tag2", "Tag3"]
+author: "Your Name"
+---
+```
+
+---
+
+## Headings
+
+Use `#` symbols for headings (H1-H6):
+
+```markdown
+# Heading 1
+## Heading 2
+### Heading 3
+#### Heading 4
+##### Heading 5
+###### Heading 6
+```
+
+---
+
+## Text Formatting
+
+### Basic Formatting
+
+| Syntax | Output |
+| ------ | ------ |
+| `**bold**` | **bold** |
+| `*italic*` | *italic* |
+| `***bold and italic***` | ***bold and italic*** |
+| `~~strikethrough~~` | ~~strikethrough~~ |
+| `` `inline code` `` | `inline code` |
+
+### Examples in Context
+
+You can use **bold** for emphasis, *italics* for subtle emphasis, and `inline code` for referencing variables like `const myVar = "hello"` or file names like `package.json`.
+
+Combine formatting: **_bold and italic_** or ~~**bold strikethrough**~~.
+
+### Keyboard Shortcuts
+
+Reference keyboard shortcuts with inline code:
+
+- Save: `Ctrl + S` (Windows) or `Cmd + S` (Mac)
+- Find: `Ctrl + F` or `Cmd + F`
+- Terminal: `Ctrl + `` ` ``
+
+---
+
+## Code Blocks
+
+### Basic Code Block
+
+```javascript
+const greeting = "Hello, World!";
+console.log(greeting);
+```
+
+### Code Block with Title
+
+Use `title="filename"` to add a filename header:
+
+```typescript title="useLocalStorage.ts"
+import { useState, useEffect } from "react";
+
+export function useLocalStorage<T>(key: string, initialValue: T) {
+  const [storedValue, setStoredValue] = useState<T>(() => {
+    if (typeof window === "undefined") {
+      return initialValue;
+    }
+    try {
+      const item = window.localStorage.getItem(key);
+      return item ? JSON.parse(item) : initialValue;
+    } catch (error) {
+      console.error(error);
+      return initialValue;
+    }
+  });
+
+  return [storedValue, setStoredValue] as const;
+}
+```
+
+### Line Highlighting
+
+Highlight specific lines with `// [!code highlight]`:
+
+```go title="errors.go"
+// [!code highlight]
+package errors
+
+import "fmt"
+
+// [!code highlight:5]
+type AppError struct {
+    Code    int
+    Message string
+    Err     error
+}
+
+func (e *AppError) Error() string {
+    return fmt.Sprintf("%s: %v", e.Message, e.Err)
+}
+```
+
+### Diff Syntax (Add/Remove Lines)
+
+Show code changes with `// [!code ++]` and `// [!code --]`:
+
+```go title="fix.go"
+// [!code --]
+func (e *AppError) Error() {
+// [!code ++]
+func (e *AppError) Error() string {
+    if e.Err != nil {
+        return fmt.Sprintf("%s: %v", e.Message, e.Err)
+    }
+    return e.Message
+}
+```
+
+### Focus Lines
+
+Draw attention to specific lines with `// [!code focus:N]`:
+
+```go title="types.go"
+package main
+
+// [!code focus:4]
+type Job struct {
+    ID   int
+    Data string
+}
+
+type Result struct {
+    JobID  int
+    Output string
+    Err    error
+}
+```
+
+### Word Highlighting
+
+Highlight specific words with `// [!code word:yourWord]`:
+
+```go title="handler.go"
+type UserHandler struct {
+    service UserService
+}
+
+// [!code word:service]
+func NewUserHandler(service UserService) *UserHandler {
+    return &UserHandler{service: service}
+}
+```
+
+### Various Languages
+
+#### TypeScript/JavaScript
+
+```typescript title="api.ts"
+interface User {
+  id: string;
+  name: string;
+  email: string;
+}
+
+async function fetchUser(id: string): Promise<User> {
+  const response = await fetch(`/api/users/${id}`);
+  return response.json();
+}
+```
+
+#### Python
+
+```python title="main.py"
+from dataclasses import dataclass
+from typing import Optional
+
+@dataclass
+class User:
+    id: str
+    name: str
+    email: Optional[str] = None
+
+def get_user(user_id: str) -> User:
+    return User(id=user_id, name="John Doe")
+```
+
+#### Go
+
+```go title="main.go"
+package main
+
+import (
+    "encoding/json"
+    "log"
+    "net/http"
+)
+
+func main() {
+    http.HandleFunc("/health", healthHandler)
+    log.Fatal(http.ListenAndServe(":8080", nil))
+}
+```
+
+#### Rust
+
+```rust title="main.rs"
+fn main() {
+    let numbers = vec![1, 2, 3, 4, 5];
+    let sum: i32 = numbers.iter().sum();
+    println!("Sum: {}", sum);
+}
+```
+
+#### YAML (Kubernetes)
+
+```yaml title="deployment.yaml"
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+spec:
+  replicas: 3
+  template:
+    spec:
+      containers:
+        - name: app
+          image: my-app:latest
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+```
+
+#### Shell/Bash
+
+```bash title="Terminal"
+# Install dependencies
+pnpm add fumadocs-mdx fumadocs-core fumadocs-ui
+
+# Start development server
+pnpm dev
+
+# Build for production
+pnpm build && pnpm start
+```
+
+#### SQL
+
+```sql title="query.sql"
+SELECT 
+    users.id,
+    users.name,
+    COUNT(orders.id) as order_count
+FROM users
+LEFT JOIN orders ON users.id = orders.user_id
+WHERE users.created_at > '2024-01-01'
+GROUP BY users.id, users.name
+HAVING COUNT(orders.id) > 5
+ORDER BY order_count DESC;
+```
+
+#### JSON
+
+```json title="config.json"
+{
+  "name": "my-project",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build"
+  }
+}
+```
+
+#### Plaintext (File Trees)
+
+```plaintext
+├── app/
+│   ├── blog/
+│   │   ├── page.tsx
+│   │   └── [slug]/
+│   │       └── page.tsx
+│   └── layout.tsx
+├── content/
+│   └── blog/
+│       └── *.mdx
+├── components/
+└── package.json
+```
+
+---
+
+## Mermaid Diagrams
+
+### Flowchart
+
+```markdown
+<Mermaid
+  chart={`
+flowchart TD
+    A[Start] --> B{Decision}
+    B -->|Yes| C[Action 1]
+    B -->|No| D[Action 2]
+    C --> E[End]
+    D --> E
+`}
+/>
+```
+
+<Mermaid
+  chart={`
+flowchart TD
+    A[Start] --> B{Decision}
+    B -->|Yes| C[Action 1]
+    B -->|No| D[Action 2]
+    C --> E[End]
+    D --> E
+`}
+/>
+
+### Flowchart with Subgraphs
+
+<Mermaid
+  chart={`
+flowchart TD
+    subgraph Frontend [Frontend Layer]
+        UI[React UI]
+        STATE[State Management]
+    end
+    
+    subgraph Backend [Backend Layer]
+        API[API Gateway]
+        SVC[Services]
+    end
+    
+    subgraph Data [Data Layer]
+        DB[(Database)]
+        CACHE[(Redis Cache)]
+    end
+    
+    UI --> STATE
+    STATE --> API
+    API --> SVC
+    SVC --> DB
+    SVC --> CACHE
+`}
+/>
+
+### Sequence Diagram
+
+<Mermaid
+  chart={`
+sequenceDiagram
+    participant U as User
+    participant C as Client
+    participant A as Auth Server
+    participant R as Resource Server
+    
+    U->>C: Login Request
+    C->>A: Authentication Request
+    A->>A: Validate Credentials
+    A->>C: JWT Token
+    C->>R: API Request + Token
+    R->>R: Validate Token
+    R->>C: Protected Resource
+    C->>U: Display Data
+`}
+/>
+
+### State Diagram
+
+<Mermaid
+  chart={`
+stateDiagram-v2
+    [*] --> Pending
+    Pending --> Processing: Payment Received
+    Processing --> Shipped: Order Packed
+    Shipped --> Delivered: Package Arrived
+    Delivered --> [*]
+    
+    Processing --> Cancelled: Customer Request
+    Pending --> Cancelled: Timeout
+    Cancelled --> [*]
+`}
+/>
+
+### Entity Relationship Diagram
+
+<Mermaid
+  chart={`
+erDiagram
+    USER ||--o{ ORDER : places
+    USER {
+        string id PK
+        string name
+        string email
+    }
+    ORDER ||--|{ ORDER_ITEM : contains
+    ORDER {
+        string id PK
+        string user_id FK
+        date created_at
+    }
+    ORDER_ITEM {
+        string id PK
+        string order_id FK
+        string product_id FK
+        int quantity
+    }
+    PRODUCT ||--o{ ORDER_ITEM : "included in"
+    PRODUCT {
+        string id PK
+        string name
+        decimal price
+    }
+`}
+/>
+
+### Gantt Chart
+
+<Mermaid
+  chart={`
+gantt
+    title Project Timeline
+    dateFormat  YYYY-MM-DD
+    section Planning
+    Requirements    :a1, 2024-01-01, 7d
+    Design          :a2, after a1, 14d
+    section Development
+    Backend         :b1, after a2, 21d
+    Frontend        :b2, after a2, 21d
+    section Testing
+    Integration     :c1, after b1, 7d
+    UAT             :c2, after c1, 7d
+`}
+/>
+
+### Pie Chart
+
+<Mermaid
+  chart={`
+pie showData
+    title Technology Stack
+    "TypeScript" : 40
+    "Go" : 30
+    "Python" : 20
+    "Other" : 10
+`}
+/>
+
+---
+
+## Tables
+
+### Basic Table
+
+| Feature | Description | Status |
+| ------- | ----------- | ------ |
+| MDX Support | Write JSX in Markdown | ✅ |
+| Code Highlighting | Syntax highlighting with Shiki | ✅ |
+| Mermaid | Diagram support | ✅ |
+| Dark Mode | Theme switching | ✅ |
+
+### Comparison Table
+
+| Feature | Fumadocs | Nextra | Docusaurus |
+| ------- | -------- | ------ | ---------- |
+| Framework | Next.js | Next.js | React |
+| MDX Support | ✅ | ✅ | ✅ |
+| TypeScript | First-class | Good | Good |
+| Search | Built-in | Plugin | Plugin |
+| Performance | Excellent | Good | Good |
+
+### Table with Alignment
+
+| Left Aligned | Center Aligned | Right Aligned |
+| :----------- | :------------: | ------------: |
+| Text | Text | Text |
+| More | More | More |
+| Data | Data | Data |
+
+### Table with Ratings
+
+| Aspect | Description | Rating |
+| ------ | ----------- | ------ |
+| **Setup** | Simple configuration | ⭐⭐⭐⭐⭐ |
+| **Customization** | Full control | ⭐⭐⭐⭐⭐ |
+| **Documentation** | Comprehensive | ⭐⭐⭐⭐ |
+| **Community** | Growing | ⭐⭐⭐⭐ |
+
+---
+
+## Lists
+
+### Unordered List
+
+- First item
+- Second item
+- Third item with **bold**
+- Fourth item with `code`
+
+### Ordered List
+
+1. First step
+2. Second step
+3. Third step
+4. Fourth step
+
+### Nested Lists
+
+- Parent item
+  - Child item
+  - Another child
+    - Grandchild item
+- Another parent
+  - With children
+
+### Mixed Nested Lists
+
+1. First main point
+   - Supporting detail
+   - Another detail
+2. Second main point
+   1. Sub-point one
+   2. Sub-point two
+3. Third main point
+
+### Task List (if supported)
+
+- [x] Completed task
+- [ ] Pending task
+- [ ] Another pending task
+
+---
+
+## Blockquotes
+
+### Simple Quote
+
+> The best way to predict the future is to invent it.
+> — Alan Kay
+
+### Multi-paragraph Quote
+
+> This is the first paragraph of the quote.
+>
+> This is the second paragraph. Quotes can span multiple paragraphs when you add a `>` on the blank line between them.
+
+### Nested Quote
+
+> **Important:** When deploying to production:
+>
+> > Make sure to run all tests before deployment. A single failing test could indicate a critical bug.
+
+### Quote with Formatting
+
+> **Note:** This is a note with formatting inside:
+> - Point one
+> - Point two
+> - `code` works here too
+
+---
+
+## Images
+
+### Basic Image
+
+```markdown
+![Alt text](/path/to/image.png)
+```
+
+![Placeholder Image](/placeholder.svg)
+
+### Image with Caption
+
+![Placeholder Image](/placeholder.svg)
+
+*Click on the image above to zoom in and see the details.*
+
+---
+
+## Links
+
+### Inline Links
+
+Check out the [Fumadocs documentation](https://fumadocs.dev) for more information.
+
+### Internal Links
+
+Read more in [other blog posts](/blog).
+
+### Reference Links
+
+You can also use [reference-style links][ref-link] for cleaner markdown.
+
+[ref-link]: https://example.com
+
+### Auto-links
+
+URLs are automatically converted: https://example.com
+
+---
+
+## Horizontal Rules
+
+Use `---`, `***`, or `___` to create horizontal rules:
+
+---
+
+Content above and below is separated.
+
+---
+
+## Complete Example: A Mini Article
+
+Here's how all these elements come together in a real article:
+
+### Introduction
+
+Welcome to this guide on **building APIs**. We'll cover:
+
+1. Project setup
+2. Error handling
+3. Testing
+
+> **Prerequisites:** Basic knowledge of Go and HTTP.
+
+### The Code
+
+```go title="main.go"
+package main
+
+import (
+    "log"
+    "net/http"
+)
+
+// [!code highlight:5]
+func main() {
+    http.HandleFunc("/", handler)
+    log.Println("Server starting on :8080")
+    log.Fatal(http.ListenAndServe(":8080", nil))
+}
+```
+
+### Architecture
+
+<Mermaid
+  chart={`
+flowchart LR
+    Client --> API --> Database
+`}
+/>
+
+### Summary
+
+| Component | Technology |
+| --------- | ---------- |
+| Backend | Go |
+| Database | PostgreSQL |
+| Cache | Redis |
+
+---
+
+*This reference guide will be updated as new features are added.*
