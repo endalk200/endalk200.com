@@ -2,9 +2,6 @@ import { ImageResponse } from "next/og";
 import { generate as generateOGImage } from "fumadocs-ui/og";
 import { getBlogPost, getPostMetadata, blog, getSlugFromPath } from "@/lib/source";
 
-// Use edge runtime for optimal OG image generation
-export const runtime = "edge";
-
 // Cache forever for static generation
 export const revalidate = false;
 
