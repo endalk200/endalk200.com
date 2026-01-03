@@ -1,5 +1,5 @@
 {
-  "name": "my-v0-project",
+  "name": "endalk200.com",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -47,8 +47,12 @@
     "cmdk": "1.0.4",
     "date-fns": "4.1.0",
     "embla-carousel-react": "8.5.1",
+    "fumadocs-core": "^16.4.3",
+    "fumadocs-mdx": "^14.2.4",
+    "fumadocs-ui": "^16.4.3",
     "input-otp": "1.4.1",
     "lucide-react": "^0.454.0",
+    "mermaid": "^11.12.2",
     "next": "16.0.10",
     "next-themes": "^0.4.6",
     "react": "19.2.0",
@@ -62,7 +66,7 @@
     "tailwind-merge": "^3.3.1",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^1.1.2",
-    "zod": "3.25.76"
+    "zod": "^4.3.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.9",
